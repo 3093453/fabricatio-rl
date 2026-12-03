@@ -89,13 +89,13 @@ class Core:
         # 1. requeue events without stochasticity (brakdowns and new arrivals
         # get eliminated here)
         self.sim_manager.event_heap.requeue_events(self.state)
-        if len(self.sim_manager.event_heap.event_heap) > 0:
-            try:
-                assert (self.sim_manager.event_heap.
-                        event_heap[0].occurence_time >=
-                        self.state.system_time)
-            except AssertionError:
-                print('Something went wrong when reinitializing the queue...')
+        #if len(self.sim_manager.event_heap.event_heap) > 0:
+        #    try:
+        #        assert (self.sim_manager.event_heap.
+        #                event_heap[0].occurence_time >=
+        #                self.state.system_time)
+        #    except AssertionError:
+        #        print('Something went wrong when reinitializing the queue...')
         # 2. purge the system job queue
         if wip_only:
             self.state.purge_job_queue()
@@ -125,8 +125,10 @@ class Core:
             elif self.state.in_prebuffer_routing_mode():
                 # same as above, but agents can choose to block the operation
                 # behind the broken machine
+                #return ([self.sim_manager.wait_routing] +
+                #        self.__get_legal_prebuffer_transport_actions())
                 return ([self.sim_manager.wait_routing] +
-                        self.__get_legal_prebuffer_transport_actions())
+                         list(self.__get_legal_prebuffer_transport_actions()))
             else:
                 raise UndefinedSimulationModeError()
 

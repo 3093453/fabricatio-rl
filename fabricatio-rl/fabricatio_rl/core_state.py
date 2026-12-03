@@ -1004,8 +1004,10 @@ class Trackers:
                  (len(legal_actions) == 2 and wait_legal))):
             self.n_decision_skips += 1
         self.n_total_decisions += 1
-        self.__job_last_processed_time[self.__running_jobs] = np.repeat(
-            t, self.__n_running_ops)
+        #self.__job_last_processed_time[self.__running_jobs] = np.repeat(
+        #    t, self.__n_running_ops)
+        self.__job_last_processed_time[self.__running_jobs] = t
+        
 
     def update_wip(self, new_wip):
         self.__wip = new_wip
