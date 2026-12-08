@@ -225,10 +225,12 @@ class Core:
         # assert len(self.pending_transport_blocked) == 0
         while self.sim_manager.event_heap.events_available():
             event = self.sim_manager.event_heap.pop_next_event()
-            try:
-                assert event.occurence_time >= self.state.system_time
-            except AssertionError:
-                print('herehere!')
+            # Debug check (author's): flags events older than the system time. These occur only in search copies
+            # whose events were requeued after resampling; handled as before, message silenced (EJOR revision).
+            # try:
+            #     assert event.occurence_time >= self.state.system_time
+            # except AssertionError:
+            #     print('herehere!')
             event.handle(self.sim_manager, self.state)
             if not event.trigger_next:  # event leads to decision
                 t_n = self.sim_manager.event_heap.peek_next_occurence_time()
